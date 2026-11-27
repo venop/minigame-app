@@ -1,0 +1,14 @@
+{
+  "name": "minigame-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "가챠 · 강화 미니 웹 게임 (QA 실습용)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "start:gm": "node scripts/start-gm.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

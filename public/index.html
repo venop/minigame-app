@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>미니 가챠</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar" data-test="topbar">
+    <div class="stat" data-test="gold-box">🪙 <span data-test="gold">-</span></div>
+    <div class="stat" data-test="gems-box">💎 <span data-test="gems">-</span></div>
+    <div class="stat pity" data-test="pity-box">천장까지 남은 횟수: <span data-test="pity-remaining">-</span></div>
+  </header>
+
+  <nav class="tabs" data-test="tabs">
+    <button class="tab active" data-tab="gacha" data-test="tab-gacha">뽑기</button>
+    <button class="tab" data-tab="inventory" data-test="tab-inventory">인벤토리 <span data-test="inventory-count">0/50</span></button>
+    <button class="tab" data-tab="rates" data-test="tab-rates">확률 안내</button>
+    <button class="tab hidden" data-tab="gm" data-test="tab-gm">GM</button>
+  </nav>
+
+  <main>
+    <section class="panel" id="panel-gacha" data-test="panel-gacha">
+      <div class="gacha-buttons">
+        <button class="btn primary" data-test="btn-gacha-1" data-count="1">1회 뽑기<small>💎 100</small></button>
+        <button class="btn primary" data-test="btn-gacha-10" data-count="10">10연 뽑기<small>💎 900</small></button>
+      </div>
+      <p class="hint" data-test="gacha-hint">10연 뽑기는 A등급 이상 1개 보장</p>
+      <h3>뽑기 결과</h3>
+      <ul class="result-list" data-test="gacha-result"><li class="empty" data-test="gacha-result-empty">아직 뽑은 아이템이 없습니다</li></ul>
+    </section>
+
+    <section class="panel hidden" id="panel-inventory" data-test="panel-inventory">
+      <div class="enhance-log" data-test="enhance-result"></div>
+      <ul class="inventory-list" data-test="inventory-list"></ul>
+    </section>
+
+    <section class="panel hidden" id="panel-rates" data-test="panel-rates">
+      <h3>등급별 기본 확률</h3>
+      <table class="table" data-test="rates-table">
+        <thead><tr><th>등급</th><th>확률</th></tr></thead>
+        <tbody>
+          <tr><td class="g-S">S</td><td data-test="rate-S">1%</td></tr>
+          <tr><td class="g-A">A</td><td data-test="rate-A">9%</td></tr>
+          <tr><td class="g-B">B</td><td data-test="rate-B">30%</td></tr>
+          <tr><td class="g-C">C</td><td data-test="rate-C">60%</td></tr>
+        </tbody>
+      </table>
+      <p class="note" data-test="rate-pity-note">80회 천장 포함 시 실제 S 획득 확률 약 1.8%</p>
+      <ul class="rules" data-test="gacha-rules">
+        <li>S 등급 없이 79회 연속이면 80회째는 S 확정 (10연도 1회씩 계산)</li>
+        <li>10연 뽑기는 A 등급 이상 최소 1개 보장</li>
+      </ul>
+      <h3>강화 성공 확률</h3>
+      <table class="table" data-test="enhance-rates-table">
+        <thead><tr><th>현재 단계</th><th>성공 확률</th><th>비용</th><th>실패 시</th></tr></thead>
+        <tbody id="enhance-rates-body"></tbody>
+      </table>
+      <h3>판매 가격</h3>
+      <table class="table" data-test="sell-price-table">
+        <thead><tr><th>등급</th><th>골드</th></tr></thead>
+        <tbody>
+          <tr><td class="g-S">S</td><td>5,000</td></tr>
+          <tr><td class="g-A">A</td><td>1,000</td></tr>
+          <tr><td class="g-B">B</td><td>300</td></tr>
+          <tr><td class="g-C">C</td><td>100</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="panel hidden" id="panel-gm" data-test="panel-gm">
+      <h3>GM 도구 (테스트 모드)</h3>
+      <div class="gm-row"><button class="btn" data-test="gm-reset">초기화</button></div>
+      <div class="gm-row">
+        <input type="number" min="0" placeholder="골드" data-test="gm-gold-input">
+        <input type="number" min="0" placeholder="젬" data-test="gm-gems-input">
+        <button class="btn" data-test="gm-give">지급</button>
+      </div>
+      <div class="gm-row">
+        <input type="text" placeholder="시드" data-test="gm-seed-input">
+        <button class="btn" data-test="gm-seed">시드 고정</button>
+      </div>
+      <div class="gm-row">
+        <input type="number" min="0" max="79" placeholder="천장 카운터 (0~79)" data-test="gm-pity-input">
+        <button class="btn" data-test="gm-set-pity">천장 설정</button>
+      </div>
+      <pre class="gm-log" data-test="gm-log"></pre>
+    </section>
+  </main>
+
+  <div class="toast hidden" data-test="error-toast" role="alert"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
